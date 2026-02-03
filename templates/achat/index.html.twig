@@ -52,7 +52,7 @@
 
                     <div class="card">
                         <div class="card-body">
-                            <h5 class="card-title">Top produit</h5>
+                            <h5 class="card-title">Produit le plus acheté</h5>
                             {% if top %}
                                 <p class="mb-1"><strong>{{ top.produit }}</strong></p>
                                 <p class="text-muted small mb-0">{{ top.count }} achats sur la période</p>
@@ -97,4 +97,112 @@
                 </div>
             </div>
     </section>
+    {# === Tableau 2 : Produit le plus acheté (résumé) === #}
+{% if top %}
+    <h2 class="mt-4">Produit le plus acheté (résumé)</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Nombre d'achats</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ top.produit }}</td>
+                <td>{{ top.count }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 class="mt-4">Historique des produits les plus achetés</h2>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Nombre d'achats</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for ligne in top_list %}
+            <tr>
+                <td>{{ ligne.produit }}</td>
+                <td>{{ ligne.count }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    
+{% else %}
+    <p class="mt-4">Aucun produit trouvé pour cette période.</p>
+{% endif %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // Fonction qui retourne le mot le plus répété dans une chaîne,
+        // ou null si aucun mot n'est répété au moins 2 fois.
+        function motLePlusRepete(texte) {
+            if (!texte || !texte.trim()) {
+                return null;
+            }
+
+            // tout en minuscule
+            texte = texte.toLowerCase();
+
+            // on ne garde que lettres/chiffres et espaces
+            texte = texte.replace(/[^a-z0-9éèêàâùçîïôûü]+/gi, ' ');
+
+            const mots = texte.trim().split(/\s+/);
+            if (mots.length === 0) {
+                return null;
+            }
+
+            const compteur = {};
+            for (const mot of mots) {
+                compteur[mot] = (compteur[mot] || 0) + 1;
+            }
+
+            let bestMot = null;
+            let bestCount = 0;
+
+            for (const [mot, count] of Object.entries(compteur)) {
+                if (count > bestCount) {
+                    bestMot = mot;
+                    bestCount = count;
+                }
+            }
+
+            return bestCount >= 2 ? bestMot : null;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const table = document.getElementById('table-mots-repetes');
+            if (!table) {
+                return;
+            }
+
+            const lignes = table.querySelectorAll('tbody tr');
+            lignes.forEach(function (tr) {
+                const tdTexte = tr.querySelector('.col-texte');
+                const tdResultat = tr.querySelector('.col-resultat');
+
+                if (!tdTexte || !tdResultat) {
+                    return;
+                }
+
+                const texte = tdTexte.textContent || tdTexte.innerText || '';
+                const mot = motLePlusRepete(texte);
+
+                if (mot) {
+                    tdResultat.textContent = mot;
+                } else {
+                    tdResultat.textContent = ''; // ou '—'
+                }
+            });
+        });
+    </script>
+{% endblock %}
 {% endblock %}
