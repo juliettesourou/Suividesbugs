@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel achat{% endblock %}
+
+{% block body %}
+ <main id="main" class="main">
+
+    <div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Ajouter un nouvel achat</h5>
+                    <a href="{{ path('achats_index') }}" class="btn btn-sm btn-light">
+                        ← Retour à la liste
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    {# Affichage des éventuels messages flash #}
+                    {% for label, messages in app.flashes %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+
+                    {{ form_start(form, { attr: { class: 'needs-validation', novalidate: 'novalidate' } }) }}
+
+                        <div class="mb-3">
+                            {{ form_label(form.produit, 'Nom du produit', {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                            {{ form_widget(form.produit, {'attr': {'class': 'form-control', 'placeholder': 'Ex : Lait, Pain, Riz…'}}) }}
+                            <div class="form-text text-muted">
+                                Entrez le nom du produit acheté.
+                            </div>
+                            {{ form_errors(form.produit) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.prix, 'Prix', {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                            <div class="input-group">
+                                {{ form_widget(form.prix, {'attr': {'class': 'form-control', 'min': 0, 'step': '0.01'}}) }}
+                                <span class="input-group-text">€</span>
+                            </div>
+                            <div class="form-text text-muted">
+                                Le prix doit être strictement positif.
+                            </div>
+                            {{ form_errors(form.prix) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.dateAchat, "Date d'achat", {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                            {{ form_widget(form.dateAchat, {'attr': {'class': 'form-control'}}) }}
+                            <div class="form-text text-muted">
+                                La date d'achat est initialisée à aujourd'hui, mais vous pouvez la modifier.
+                            </div>
+                            {{ form_errors(form.dateAchat) }}
+                        </div>
+
+                        {# Champ CSRF + autres champs cachés éventuels #}
+                        {{ form_rest(form) }}
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{{ path('achats_index') }}" class="btn btn-outline-secondary">
+                                Annuler
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Enregistrer l'achat
+                            </button>
+                        </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</main><!-- End #main -->
+{% endblock %}

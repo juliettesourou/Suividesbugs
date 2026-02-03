@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}nouvelle{% endblock %}
+
+{% block body %}
+    <main id="main" class="main">
+    {{ include('partiales/header.html.twig') }}
+    {{ include('partiales/siebar.html.twig') }}
+    
+    <div class="container mt-5" style="max-width: 500px;">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="card shadow rounded-4">
+                    <div class="card-body p-4">
+                        <h2 class="text-center mb-4 text-primary">Modification</h2>
+                        {{ form_errors(form) }}
+
+                        {{ form_start(form) }}
+                        {{ form_row(form.nom) }}
+                        {{ form_row(form.prenom) }}
+                        {{ form_row(form.sexe) }}
+                        {{ form_row(form.datenais) }}
+                        {{ form_row(form.lieunais) }}
+                        {{ form_row(form.matricule) }}
+                        <button type="submit" class="btn btn-primary mt-4">Modifier</button>
+                        {{ form_end(form) }}
+                    </div>  
+                </div>
+            </div>          
+        </div>
+    </div>
+   
+
+
+    
+
+  </main><!-- End #main -->
+
+{% endblock %}

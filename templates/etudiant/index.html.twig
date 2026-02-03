@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Etudiant{% endblock %}
+
+{% block body %}
+<main id="main" class="main">
+    {{ include('partiales/header.html.twig') }}
+    {{ include('partiales/siebar.html.twig') }}
+
+    <div class="container mt-5">
+
+      <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="card shadow rounded-4">
+              <div class="card-body p-4">
+
+            <h1 class="mb-4">Liste des étudiants</h1>
+
+          <a href="{{ path('etudiant.new') }}" class="btn btn-success mb-3">Créer un nouvel étudiant</a>
+      
+          {% for message in app.flashes('success') %}
+            <div class="alert alert-success">
+              {{ message }}
+            </div>
+          {% endfor %}
+      
+          <div class="count mb-3">
+            <h5>
+              Il y a {{ students.getTotalItemCount }} étudiant{{ students.getTotalItemCount > 1 ? 's' : '' }} au total.
+            </h5>
+          </div>
+      
+          <table class="table table-hover">
+            <thead class="table-dark">
+              <tr>
+                <th>Nom</th>
+                <th>Prenom</th>
+                <th>Sexe</th>
+                <th>Date de naissance</th>
+                <th>Lieu de naissance</th>
+                <th>Matricule</th>
+                <th>Édition</th>
+                <th>Suppression</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for student in students %}
+                <tr>
+                  <td>{{ student.nom }}</td>
+                  <td>{{ student.prenom }}</td>
+                  <td>{{ student.sexe }}</td>
+                  <td>{{ student.datenais ? student.datenais|date("d/m/Y") : 'Non défini' }}</td>
+                  <td>{{ student.lieunais }}</td>
+                  <td>{{ student.matricule }}</td>
+               
+                  <td>
+                    <a href="{{ path('student.edit', {id: student.id}) }}" class="btn btn-info btn-sm">Modifier</a>
+                  </td>
+                  <td>
+                    <a href="{{ path('student.delete', {id: student.id}) }}" class="btn btn-warning btn-sm">Supprimer</a>
+                  </td>
+                </tr>
+              {% else %}
+                <tr>
+                  <td colspan="6" class="text-center">Aucun étudiant trouvé.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+      
+          <div class="navigation d-flex justify-content-center mt-4">
+            {{ knp_pagination_render(students) }}
+          </div>
+        </div>
+          
+
+              </div>
+            </div>
+        </div>
+      </div>
+
+    
+
+  </main><!-- End #main -->
+
+{% endblock %}
